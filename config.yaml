@@ -1,0 +1,48 @@
+#config.yaml
+# Configuración del proyecto de Consumo Eléctrico
+
+# Rutas
+paths:
+  data_path: "./Data/vic_elec.csv"
+  model_save_path: "app/models/lgbm_forecaster_optimized_selected_features.joblib"
+  poly_transformer_save_path: "app/models/polynomial_features_transformer.joblib"
+  plots_dir: "reports/plots"
+
+# Configuración de la división de datos (fechas en hora local de location_info.timezone)
+data_split:
+  inicio: "2012-01-01 00:00:00"
+  fin_train: "2013-12-31 23:00:00"
+  fin_val: "2014-11-30 23:00:00"
+  fin: "2014-12-31 23:00:00"
+
+# Parámetros del modelo (LGBM y skforecast)
+model_params:
+  lags: 24
+  n_windows_to_test: 3
+  n_trials_optuna: 20
+  random_state: 15926
+  lightgbm_verbose: -1
+  n_jobs: -1
+
+# Configuración de RFECV
+rfecv_params:
+  step: 1
+  cv: 3
+  scoring: "neg_mean_absolute_error"
+
+# Configuración de intervalos de predicción
+prediction_intervals:
+  cobertura: 0.90
+
+# Configuración de Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Configuración de Ubicación para Cálculos Solares
+location_info:
+  name: "Melbourne"
+  region: "Australia"
+  latitude: -37.8
+  longitude: 144.95
+  timezone: "Australia/Melbourne"
